@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>Ribbon Vortex</title>
+    <link rel="icon" href="/vortex.svg">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <main id="stage" aria-label="Ribbon Vortex. Click or tap to move the wisp.">
+      <canvas aria-label="A golden will-o’-the-wisp with flowing ribbons"></canvas>
+      <p id="error" hidden>This scene needs WebGL 2. Try a browser with hardware acceleration enabled.</p>
+    </main>
+    <header>
+      <h1><img src="/vortex.svg" alt="" width="34" height="34">Ribbon Vortex</h1>
+      <div class="tools">
+        <button id="center" aria-label="Recenter" title="Recenter">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+        </button>
+        <button id="pause" aria-label="Pause" title="Pause">
+          <svg class="normal" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4.5" width="4" height="15" rx="1.25"/><rect x="14" y="4.5" width="4" height="15" rx="1.25"/></svg>
+          <svg class="alternate" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 5.2q0-2 1.8-1l11 6.8q1.6 1 0 2l-11 6.8q-1.8 1-1.8-1Z"/></svg>
+        </button>
+        <button id="fullscreen" aria-label="Fullscreen" title="Fullscreen">
+          <svg class="normal" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+          <svg class="alternate" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg>
+        </button>
+      </div>
+    </header>
+    <aside aria-label="Wisp controls">
+      <div class="dock">
+        <div class="moods" role="group" aria-label="Mood">
+          <button data-mood="neutral" aria-pressed="true">
+            <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="M10 12v.9m8-.9v.9M11 18h6"/></svg>
+            Neutral
+          </button>
+          <button data-mood="sadness" aria-pressed="false">
+            <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="M9 12.5q1.6 0 2.4-1.5m5.2 0q1 1.5 2.4 1.5M10 19q4-5 8 0"/></svg>
+            Sadness
+          </button>
+          <button data-mood="joy" aria-pressed="false">
+            <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="M8.2 12.3q1.8-3.6 3.6 0m4.4 0q1.8-3.6 3.6 0M9 16.3q5 7 10 0"/></svg>
+            Joy
+          </button>
+          <button data-mood="anger" aria-pressed="false">
+            <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="m8 10.5 3.5 2M20 10.5l-3.5 2M10.5 12v1.8m7-1.8v1.8M10.6 19q3.4-3.8 6.8 0"/></svg>
+            Anger
+          </button>
+          <button data-mood="annoyance" aria-pressed="false">
+            <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="M8 11.7h4m4 0h4m-9.2 0v1.8m8-1.8v1.8m-7.5 4.9 5.7-1.2"/></svg>
+            Annoyance
+          </button>
+        </div>
+        <div class="divider"></div>
+        <button id="animate" aria-expanded="false" aria-controls="actions">
+          <svg viewBox="0 0 28 28"><path d="M4 12v4m5-8v12m5-16v20m5-14v8m5-6v4"/></svg>
+          <span>Animate<svg class="chevron" viewBox="0 0 12 12"><path d="m2 8 4-4 4 4"/></svg></span>
+        </button>
+        <div id="actions" hidden>
+          <button data-action="pulse">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>Pulse
+          </button>
+          <button data-action="twirl">
+            <svg viewBox="0 0 24 24"><path d="M15 5h-4a9 6.5 0 1 0 9 6.5M12 2l3 3-3 3"/></svg>Twirl
+          </button>
+          <button data-action="speak">
+            <svg viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-9v6m4-11v16m4-10v4"/></svg>Speak
+          </button>
+          <div class="speed">
+            <label for="speed">Speed</label>
+            <input type="range" min="0.25" max="2" step="0.25" value="1" id="speed">
+            <output for="speed">1×</output>
+          </div>
+        </div>
+      </div>
+      <p class="hint"><svg viewBox="0 0 24 24"><path d="M4 3.5 20.5 11 14 13.5 11.5 20Z"/></svg>
+        <span class="desktop">Click anywhere to move</span><span class="touch">Tap anywhere to move</span>
+      </p>
+    </aside>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
